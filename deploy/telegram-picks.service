@@ -1,0 +1,51 @@
+# Plantilla systemd para Telegram Picks Filter & AI Agent
+# Compatible con Linux x86_64 y ARM64 (Oracle Cloud Ampere, Graviton, VPS estándar).
+#
+# Instalación rápida:
+#   sudo cp deploy/telegram-picks.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now telegram-picks
+#   sudo journalctl -u telegram-picks -f
+#
+# Si despliegas en una ruta distinta a /opt/telegram-picks o con otro usuario,
+# ajusta User, Group, WorkingDirectory, EnvironmentFile, ExecStart y ReadWritePaths.
+# Si usas una carpeta dentro de /home/<usuario>, cambia ProtectHome=true a read-only o false.
+
+[Unit]
+Description=Telegram Picks Filter & AI Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=telegram-picks
+Group=telegram-picks
+WorkingDirectory=/opt/telegram-picks
+EnvironmentFile=/opt/telegram-picks/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/telegram-picks/.venv/bin/python -m src.main
+
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+# Endurecimiento de seguridad
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectControlGroups=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/opt/telegram-picks/data /opt/telegram-picks/sessions /opt/telegram-picks/config
+
+# Logs centralizados en systemd-journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=telegram-picks
+
+[Install]
+WantedBy=multi-user.target

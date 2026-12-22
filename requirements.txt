@@ -1,0 +1,9 @@
+telethon>=1.36.0,<2.0.0
+aiogram>=3.10.0,<4.0.0
+google-genai>=1.0.0
+aiosqlite>=0.20.0
+pydantic>=2.7.0,<3.0.0
+pydantic-settings>=2.3.0
+pillow>=10.0.0
+pytest>=8.0.0
+pytest-asyncio>=0.23.0

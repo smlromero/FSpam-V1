@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Test & linter caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Runtime data, sessions, and local channel config
+data/*
+!data/.gitkeep
+sessions/*
+!sessions/.gitkeep
+config/channels.json
+*.db
+*.db-wal
+*.db-shm
+*.session
+*.session-journal
+*.log

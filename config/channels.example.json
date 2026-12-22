@@ -1,0 +1,9 @@
+{
+  "channels": [
+    {
+      "telegram_chat_id": -1001234567890,
+      "title": "Canal Picks Ejemplo",
+      "enabled": true
+    }
+  ]
+}
